@@ -1,51 +1,402 @@
 {
   "courses": [
-    { "id": "aml-crypto", "title": "AML / KYC / Fraud Investigation / Crypto", "duration": "4-month programme", "oldPrice": "INR 60,000", "price": "INR 40,000", "note": "Programme fee", "featured": true },
-    { "id": "aml-fraud", "title": "AML / KYC & Fraud Investigation", "duration": "3-month programme", "oldPrice": "INR 50,000", "price": "INR 36,000", "note": "Course fee", "featured": false }
+    {
+      "id": "aml-crypto",
+      "title": "AML / KYC / Fraud Investigation / Crypto",
+      "duration": "4-month programme",
+      "oldPrice": "INR 60,000",
+      "price": "INR 40,000",
+      "note": "Programme fee",
+      "featured": true
+    },
+    {
+      "id": "aml-fraud",
+      "title": "AML / KYC & Fraud Investigation",
+      "duration": "3-month programme",
+      "oldPrice": "INR 50,000",
+      "price": "INR 36,000",
+      "note": "Course fee",
+      "featured": false
+    }
   ],
   "offerLetters": [
-    { "image": "assets/offer-letters/offer-letter-095.jpeg", "visible": true },
-    { "image": "assets/offer-letters/offer-letter-096.jpeg", "visible": true },
-    { "image": "assets/offer-letters/offer-letter-097.jpeg", "visible": true },
-    { "image": "assets/offer-letters/offer-letter-098.jpeg", "visible": true },
-    { "image": "assets/offer-letters/offer-letter-099.jpeg", "visible": true },
-    { "image": "assets/offer-letters/offer-letter-100.jpeg", "visible": true },
-    { "image": "assets/offer-letters/offer-letter-101.jpeg", "visible": true },
-    { "image": "assets/offer-letters/offer-letter-102.jpeg", "visible": true },
-    { "image": "assets/offer-letters/offer-letter-103.jpeg", "visible": true },
-    { "image": "assets/offer-letters/offer-letter-104.jpeg", "visible": true },
-    { "image": "assets/offer-letters/offer-letter-105.jpeg", "visible": true },
-    { "image": "assets/offer-letters/offer-letter-106.jpeg", "visible": true },
-    { "image": "assets/offer-letters/offer-letter-107.jpeg", "visible": true },
-    { "image": "assets/offer-letters/offer-letter-108.jpeg", "visible": true }
+    {
+      "image": "assets/offer-letter-uploads/ef3edd2684b80db0c7e4c06dd7ec3cd11bdc696e1c696d78c4f114f0d0418fb2.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/aead1160ae160535c271ea4cec0f73a13330494ca32ad8448bec70fb980098fc.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/9c162ee8bd17aa0cf04a2a46d60be86c2e7917b0e7db3720793e8bb095755d58.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/9c162ee8bd17aa0cf04a2a46d60be86c2e7917b0e7db3720793e8bb095755d58.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/ea0f7e0948765fb6bc4c78f8ad2614ad5c3b252c10f4a787b02b04d059eaaad3.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/9175fe06a4491f978f3e81a0b824f772e7f546f5844ed589e88d2014296c2d4e.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/18e4fb7492835afc70667044c26b405dc6e367726c5e4f534e7e63579f50b490.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/770a76fbfaef56cd9bbd922ebad9f149bf3cf29b81900169905230af3400430c.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/1fea463f61eb67ba00a0315d3217d5e60d54b73db56554535d9823e472f15984.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/ef3edd2684b80db0c7e4c06dd7ec3cd11bdc696e1c696d78c4f114f0d0418fb2.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/aead1160ae160535c271ea4cec0f73a13330494ca32ad8448bec70fb980098fc.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/9c162ee8bd17aa0cf04a2a46d60be86c2e7917b0e7db3720793e8bb095755d58.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/9c162ee8bd17aa0cf04a2a46d60be86c2e7917b0e7db3720793e8bb095755d58.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/ea0f7e0948765fb6bc4c78f8ad2614ad5c3b252c10f4a787b02b04d059eaaad3.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/9175fe06a4491f978f3e81a0b824f772e7f546f5844ed589e88d2014296c2d4e.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/18e4fb7492835afc70667044c26b405dc6e367726c5e4f534e7e63579f50b490.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/1fea463f61eb67ba00a0315d3217d5e60d54b73db56554535d9823e472f15984.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/770a76fbfaef56cd9bbd922ebad9f149bf3cf29b81900169905230af3400430c.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/78175467778c824b914666e09abfe06c24e39d6e171522bd6616973cbf7a94da.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/3cb3c752553054c8d1556967ff9ceb35497468129c446a43ff9b9ea88be3337a.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/3cb3c752553054c8d1556967ff9ceb35497468129c446a43ff9b9ea88be3337a.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/3a66d71dcb9f4a71eae19c96c6a5d1709c186b350fbc318c61e51a017006ec63.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/63875bf85a19a754786044868d6f1519e17e63404acc76f95979a8c01d3423c0.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/27a624c104124e056f9c59bac6c0f156afad77a46e57a4bd977b6947cc3500b3.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/0f6204d76d85900be98d3e9cab15a4f76fe1727c03c4bf83d25678850d9666ad.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/10c0eab8e7a5a9e26ba07a382e30c7ef42a22f750b9b7870741472a327593fec.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/5af363aa72ba5f8def2b58b3ccaa99060b400e0d08e8b135b4a95cb9cb8d7c66.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/5885561100b0117fe4b5e3f8c4e9797767a8d9d1795e840a423f974f5ab55f66.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/d995ec05651417019c019d369a3c345c81d73e866ee101ee1d6e99bad354ef35.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/bc2190c719de35f61ad046589dfae9cd3d1eecad8e4a8bd5b4e38580f2c7d606.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/09bd6f337d1c304e0aea29108868d9e6ee29cfac1797a7fa4ebf30ee9fd58143.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/473730a23dbbfc1a501ccf2b92ed66772297664acdb23deb23d2e980aff53599.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/077de5eaa8eb416af771d5c02f685698350e1999dd8620df869dc4c710b3a479.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/a136e92c779f6aaec37c8cc61c35188e49c567ecc32f4b9d7234691886d37b0e.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/2911823626ac1900da26f04f08ad84eda99b6bf927a17fd57519a92f103e2be7.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/bbfee26347fda653f6740e3689029a19b045b0979a2cd5994d4085daa7b782ea.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letters/offer-letter-095.jpeg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letters/offer-letter-096.jpeg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letters/offer-letter-097.jpeg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letters/offer-letter-098.jpeg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letters/offer-letter-099.jpeg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letters/offer-letter-100.jpeg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letters/offer-letter-101.jpeg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letters/offer-letter-102.jpeg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letters/offer-letter-103.jpeg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letters/offer-letter-104.jpeg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letters/offer-letter-105.jpeg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letters/offer-letter-106.jpeg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letters/offer-letter-107.jpeg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letters/offer-letter-108.jpeg",
+      "visible": true
+    }
   ],
   "videoTestimonies": [
-    { "video": "assets/video-testimonials/video-testimony-01.mp4", "visible": true },
-    { "video": "assets/video-testimonials/video-testimony-02.mp4", "visible": true },
-    { "video": "assets/video-testimonials/video-testimony-03.mp4", "visible": true },
-    { "video": "assets/video-testimonials/video-testimony-04.mp4", "visible": true },
-    { "video": "assets/video-testimonials/video-testimony-05.mp4", "visible": true }
+    {
+      "video": "assets/video-testimony-uploads/4604f67f8e18fa111a633a15b235e5c83785abea217b05352541c83ecd583887.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimony-uploads/57dfdbc81252398b2356ff2dec78e3162524a3ae673f7e7e6e751bea0216de01.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimony-uploads/11ebd6ad3085dca843a5144042be6621f13e5bde52499538e48c6aa658eab553.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimony-uploads/faaabef6c0666fc5ef9ff035b6722d7f2048c5e61da49d1ee064db76c44a4422.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimony-uploads/679bcb79a36e3c843f4f9e49d89b418087afa2e3568ef597824ade002450cd2d.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimony-uploads/2eebe29a37adf293b2f12aa9540f833988d6be359cc55ba5bdcda79f80e45770.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimony-uploads/6dc3e495dd82f773c8d14cee4e98a422ffbeb8075f91e350d35d29da974511e3.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimony-uploads/de32cd88812b623a29738fd78150f4b25fa9838ecb51e80ddb5b731367f2bb99.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimony-uploads/19c1b0958340439e746321563a00f3ce8c893f1f450508c44304897f63dac572.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimony-uploads/422f4fa111499ce88dc1639bbe17d89705089ba8dda23e1f6987f4c8b855f208.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimony-uploads/4eb2fc6ff4b67483d5085b063cbbdbfc5116448dde5303a2c51ff3085da64df2.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimony-uploads/f50adbdd1c5669f1c341b88bb8e0bc669b3a4d2f56f0fe9a4351ffef2eab6215.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimony-uploads/291b8a008d6a7678677315e2a2d2eef862f01347b2c5b8549b240136e1038a60.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimonials/video-testimony-01.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimonials/video-testimony-02.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimonials/video-testimony-03.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimonials/video-testimony-04.mp4",
+      "visible": true
+    },
+    {
+      "video": "assets/video-testimonials/video-testimony-05.mp4",
+      "visible": true
+    }
   ],
   "faqs": [
-    { "question": "Who can join these programmes?", "answer": "The programmes are suitable for freshers, experienced professionals, students and anyone interested in building a career in this field. Candidates with BPO, voice or chat-support experience can also apply. After completing the course, they can explore better career opportunities and may be able to seek a significant hike over their previous salary.", "visible": true },
-    { "question": "Do I need previous AML or KYC experience?", "answer": "No. The learning path starts with essential concepts and moves into practical review and investigation exercises.", "visible": true },
-    { "question": "What is the learning format?", "answer": "Training combines structured lessons, practical scenarios, guided revision and exercises that support investigation-ready understanding.", "visible": true },
-    { "question": "Is there a demo class available?", "answer": "Yes. Contact RV Consulting for details on the next demo class and how to join.", "visible": true },
-    { "question": "What does career support include?", "answer": "Support focuses on course selection, career preparation and guidance for developing job-relevant investigation skills. Contact the team for current details.", "visible": true },
-    { "question": "How can I request study material or enrol?", "answer": "Use the WhatsApp buttons on the website or call RV Consulting directly. The team can guide you one-to-one on the appropriate next step.", "visible": true },
-    { "question": "What are the payment and refund terms?", "answer": "We encourage you to choose your programme with full clarity, and our team is happy to guide you before payment. Once a payment is made, course, study-material and related-service fees are non-refundable. Please review the Cancellation & Refund Policy and confirm your course and payment arrangement with RV Consulting before enrolling.", "visible": true },
-    { "question": "How is my enquiry information used?", "answer": "Your enquiry details are used to respond to your course request and provide relevant guidance. Do not share sensitive information through public forms or chats.", "visible": true },
-    { "question": "Does career support guarantee a job?", "answer": "Career support is guidance for preparation and job-relevant skills. It does not guarantee employment, an interview or an offer.", "visible": true },
-    { "question": "Can I pay my course fee in instalments?", "answer": "Yes. You can divide the total course fee equally across the course duration. For example, for a 4-month course priced at ₹40,000, you can pay ₹10,000 per month. The monthly instalment is calculated by dividing the total course fee by the number of course months. Contact RV Consulting to confirm the instalment schedule for your selected course.", "visible": true }
+    {
+      "question": "Who can join these programmes?",
+      "answer": "The programmes are suitable for freshers, experienced professionals, students and anyone interested in building a career in this field. Candidates with BPO, voice or chat-support experience can also apply. After completing the course, they can explore better career opportunities and may be able to seek a significant hike over their previous salary.",
+      "visible": true
+    },
+    {
+      "question": "Do I need previous AML or KYC experience?",
+      "answer": "No. The learning path starts with essential concepts and moves into practical review and investigation exercises.",
+      "visible": true
+    },
+    {
+      "question": "What is the learning format?",
+      "answer": "Training combines structured lessons, practical scenarios, guided revision and exercises that support investigation-ready understanding.",
+      "visible": true
+    },
+    {
+      "question": "Is there a demo class available?",
+      "answer": "Yes. Contact RV Consulting for details on the next demo class and how to join.",
+      "visible": true
+    },
+    {
+      "question": "What does career support include?",
+      "answer": "Support focuses on course selection, career preparation and guidance for developing job-relevant investigation skills. Contact the team for current details.",
+      "visible": true
+    },
+    {
+      "question": "How can I request study material or enrol?",
+      "answer": "Use the WhatsApp buttons on the website or call RV Consulting directly. The team can guide you one-to-one on the appropriate next step.",
+      "visible": true
+    },
+    {
+      "question": "What are the payment and refund terms?",
+      "answer": "We encourage you to choose your programme with full clarity, and our team is happy to guide you before payment. Once a payment is made, course, study-material and related-service fees are non-refundable. Please review the Cancellation & Refund Policy and confirm your course and payment arrangement with RV Consulting before enrolling.",
+      "visible": true
+    },
+    {
+      "question": "How is my enquiry information used?",
+      "answer": "Your enquiry details are used to respond to your course request and provide relevant guidance. Do not share sensitive information through public forms or chats.",
+      "visible": true
+    },
+    {
+      "question": "Does career support guarantee a job?",
+      "answer": "Career support is guidance for preparation and job-relevant skills. It does not guarantee employment, an interview or an offer.",
+      "visible": true
+    },
+    {
+      "question": "Can I pay my course fee in instalments?",
+      "answer": "Yes. You can divide the total course fee equally across the course duration. For example, for a 4-month course priced at ?40,000, you can pay ?10,000 per month. The monthly instalment is calculated by dividing the total course fee by the number of course months. Contact RV Consulting to confirm the instalment schedule for your selected course.",
+      "visible": true
+    }
   ],
   "studyMaterials": [
-    { "title": "ACAMS Study Handbook", "institution": "RV Consulting Institute", "edition": "Handbook Edition: 2023–2026", "subtitle": "Certified Anti-Money Laundering Specialist (CAMS)", "description": "A clean, professionally organised study guide designed for AML/KYC learners.", "oldPrice": "₹15,000", "price": "₹9,999", "note": "Study-material access", "whatsappMessage": "Hi RV Consulting, I want to get access to the ACAMS Study Handbook notes for ₹9,999.", "visible": true }
+    {
+      "title": "ACAMS Study Handbook",
+      "institution": "RV Consulting Institute",
+      "edition": "Handbook Edition: 2023-2026",
+      "subtitle": "Certified Anti-Money Laundering Specialist (CAMS)",
+      "description": "A clean, professionally organised study guide designed for AML/KYC learners.",
+      "oldPrice": "?15,000",
+      "price": "?9,999",
+      "note": "Study-material access",
+      "whatsappMessage": "Hi RV Consulting, I want to get access to the ACAMS Study Handbook notes for ?9,999.",
+      "visible": true
+    }
   ],
-  "demoClass": { "title": "Live demo class", "description": "See how our practical financial-crime training works before you enrol.", "contactMessage": "Contact us and we will give you full details on how to connect to your next demo class.", "meetingLink": "https://wa.me/919717766543?text=Hi%20RV%20Consulting%2C%20I%20want%20the%20meeting%20link%20for%20the%20live%20demo%20class.", "buttonLabel": "Contact us for demo details", "visible": true },
+  "demoClass": {
+    "title": "Live demo class",
+    "description": "See how our practical financial-crime training works before you enrol.",
+    "contactMessage": "Contact us and we will give you full details on how to connect to your next demo class.",
+    "meetingLink": "https://wa.me/919717766543?text=Hi%20RV%20Consulting%2C%20I%20want%20the%20meeting%20link%20for%20the%20live%20demo%20class.",
+    "buttonLabel": "Contact us for demo details",
+    "visible": true
+  },
   "testimonials": [
-    { "id": "aditi-aml", "quote": "The alert-review exercises made transaction monitoring much easier to understand. I learned how to document my rationale clearly instead of only identifying a red flag.", "name": "Aditi S.", "role": "AML & KYC learner", "visible": true },
-    { "id": "rohan-fraud", "quote": "The fraud case studies connected the theory to real decisions: what to check first, what evidence matters and how to write a concise investigation summary.", "name": "Rohan K.", "role": "Fraud investigation learner", "visible": true },
-    { "id": "neha-crypto", "quote": "The crypto modules gave me a structured way to look at wallets, transaction trails and risk indicators. The practical walkthroughs were the most useful part for me.", "name": "Neha M.", "role": "Crypto investigation learner", "visible": true },
-    { "id": "farhan-career", "quote": "I appreciated the focus on report writing and interview preparation. It helped me explain AML concepts with more confidence and use the right investigation language.", "name": "Farhan A.", "role": "Financial-crime learner", "visible": true }
+    {
+      "id": "aditi-aml",
+      "quote": "The alert-review exercises made transaction monitoring much easier to understand. I learned how to document my rationale clearly instead of only identifying a red flag.",
+      "name": "Aditi S.",
+      "role": "AML & KYC learner",
+      "visible": true
+    },
+    {
+      "id": "rohan-fraud",
+      "quote": "The fraud case studies connected the theory to real decisions: what to check first, what evidence matters and how to write a concise investigation summary.",
+      "name": "Rohan K.",
+      "role": "Fraud investigation learner",
+      "visible": true
+    },
+    {
+      "id": "neha-crypto",
+      "quote": "The crypto modules gave me a structured way to look at wallets, transaction trails and risk indicators. The practical walkthroughs were the most useful part for me.",
+      "name": "Neha M.",
+      "role": "Crypto investigation learner",
+      "visible": true
+    },
+    {
+      "id": "farhan-career",
+      "quote": "I appreciated the focus on report writing and interview preparation. It helped me explain AML concepts with more confidence and use the right investigation language.",
+      "name": "Farhan A.",
+      "role": "Financial-crime learner",
+      "visible": true
+    }
   ]
 }
