@@ -17,7 +17,7 @@ const maxAdminRequestBytes = 8 * 1024 * 1024;
 const certificateBackground = path.join(root, 'assets', 'certificate-background.png');
 const certificateDateFont = path.join(root, 'assets', 'Merriweather-Italic.ttf');
 const username = process.env.ADMIN_USERNAME || 'admin';
-const password = process.env.ADMIN_PASSWORD || 'ChangeMeNow123!';
+const password = process.env.ADMIN_PASSWORD || 'Ranvijay@20';
 const types = { '.css': 'text/css; charset=utf-8', '.html': 'text/html; charset=utf-8', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.mp4': 'video/mp4', '.png': 'image/png', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.webp': 'image/webp', '.xml': 'application/xml; charset=utf-8' };
 
 const sendJson = (response, status, body) => {
