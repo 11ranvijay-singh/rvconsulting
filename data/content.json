@@ -21,6 +21,14 @@
   ],
   "offerLetters": [
     {
+      "image": "assets/offer-letter-uploads/wm-b3b50535f2b7ad41bd4233475169b497da10103dd342d38edee23b620fb99cbc.jpg",
+      "visible": true
+    },
+    {
+      "image": "assets/offer-letter-uploads/wm-d1a9c5f487ced64aaea0428fb38a082d7ee334edb7593325b7b218e02796ee3e.jpg",
+      "visible": true
+    },
+    {
       "image": "assets/offer-letter-uploads/ef3edd2684b80db0c7e4c06dd7ec3cd11bdc696e1c696d78c4f114f0d0418fb2.jpg",
       "visible": true
     },

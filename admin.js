@@ -1,6 +1,8 @@
 let content = { courses: [], testimonials: [], faqs: [], offerLetters: [], videoTestimonies: [], studyMaterials: [], demoClass: {} };
 let analyticsData = null;
 let generatedCertificate = null;
+let uploadedOfferFiles = [];
+let uploadedOfferPaths = [];
 const certificateMarketingMessage = 'Congratulations, you have achieved it! Here is your certificate. Discover practical AML, KYC, fraud and crypto investigation training with RV Consulting. Explore courses, learner outcomes and career guidance: https://rv-consulting.in/';
 const byId = (id) => document.querySelector(`#${id}`);
 const setCertificateActionsState = (enabled) => {
@@ -39,7 +41,7 @@ const render = () => {
 
 const showPanel = (name) => { document.querySelectorAll('.admin-panel').forEach((panel) => { panel.hidden = panel.dataset.panel !== name; }); document.querySelectorAll('.menu-link').forEach((link) => link.classList.toggle('active', link.dataset.panelTarget === name)); if (name === 'analytics') loadAnalytics(); status(''); };
 const ensureArrays = () => { content.courses ||= []; content.testimonials ||= []; content.faqs ||= []; content.offerLetters ||= []; content.videoTestimonies ||= []; content.studyMaterials ||= []; content.demoClass ||= {}; };
-const saveSection = async (name) => { status(`Saving ${name}...`); try { const response = await fetch('/api/content', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(content) }); if (!response.ok) { const result = await response.json().catch(() => ({})); throw new Error(result.error || 'Unable to save changes.'); } content = await response.json(); ensureArrays(); render(); status(`${name.charAt(0).toUpperCase() + name.slice(1)} saved. Your website is updated.`); return true; } catch (error) { status(error.message || 'Unable to save changes. Please check your connection and try again.', true); return false; } };
+const saveSection = async (name) => { status(`Saving ${name}...`); try { const response = await fetch('/api/content', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(content) }); if (!response.ok) { const result = await response.json().catch(() => ({})); throw new Error(result.error || 'Unable to save changes.'); } content = await response.json(); ensureArrays(); render(); if ((name === 'offer-letters' || name === 'offerLetters') && uploadedOfferFiles.length) byId('offer-upload-summary').textContent = `${uploadedOfferFiles.length} watermarked image${uploadedOfferFiles.length === 1 ? '' : 's'} ready to share. Offer-letter changes saved.`; status(`${name.charAt(0).toUpperCase() + name.slice(1)} saved. Your website is updated.`); return true; } catch (error) { status(error.message || 'Unable to save changes. Please check your connection and try again.', true); return false; } };
 const generateCertificate = async () => {
   const name = byId('certificate-name').value.trim();
   const date = byId('certificate-date').value;
@@ -116,6 +118,13 @@ const uploadFiles = async (files, type) => {
   if (invalid) return status(isVideo ? 'Choose MP4 videos up to 100 MB each.' : 'Choose PNG, JPG, or WebP images up to 5 MB each.', true);
   const endpoint = isVideo ? '/api/media/video' : '/api/media/offer-letter';
   const label = isVideo ? 'video testimony' : 'offer letter';
+  const uploadedPaths = [];
+  let uploadError = null;
+  if (!isVideo) {
+    uploadedOfferFiles = [];
+    uploadedOfferPaths = [];
+    byId('offer-upload-actions').hidden = true;
+  }
   try {
     for (const [index, file] of selected.entries()) {
       status(`Uploading ${label} ${index + 1} of ${selected.length}...`);
@@ -123,10 +132,54 @@ const uploadFiles = async (files, type) => {
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || `Unable to upload ${file.name}.`);
       const pathKey = isVideo ? 'video' : 'image';
-      if (!content[type].some((item) => item[pathKey] === result.path)) content[type].unshift({ [pathKey]: result.path, visible: true });
+      const existing = content[type].find((item) => item[pathKey] === result.path);
+      if (existing) { if (!isVideo) existing.visible = true; }
+      else content[type].unshift({ [pathKey]: result.path, visible: true });
+      if (!uploadedPaths.includes(result.path)) uploadedPaths.push(result.path);
     }
-    if (await saveSection(type)) status(`${selected.length} ${label}${selected.length === 1 ? '' : 's'} uploaded and published.`);
-  } catch (error) { status(error.message || 'Upload failed. Please try again.', true); }
+  } catch (error) { uploadError = error; }
+  if (!uploadedPaths.length) return status(uploadError?.message || 'Upload failed. Please try again.', true);
+  const published = await saveSection(type);
+  if (!isVideo) {
+    try {
+      status('Preparing watermarked images for sharing...');
+      uploadedOfferFiles = await Promise.all(uploadedPaths.map(async (path, index) => {
+        const response = await fetch(`/${offerImageUrl(path)}`);
+        if (!response.ok) throw new Error('Unable to prepare the uploaded images for sharing.');
+        const blob = await response.blob();
+        if (!blob.type.startsWith('image/')) throw new Error('Unable to prepare the uploaded images for sharing.');
+        const extension = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' })[blob.type] || 'jpg';
+        return new File([blob], `RV_Consulting_Offer_Letter_${index + 1}.${extension}`, { type: blob.type });
+      }));
+      uploadedOfferPaths = uploadedPaths;
+      byId('offer-upload-actions').hidden = false;
+      byId('offer-upload-summary').textContent = `${uploadedOfferFiles.length} watermarked image${uploadedOfferFiles.length === 1 ? '' : 's'} ready to share.${published ? ' Published on the website.' : ' Website publishing failed; use Save offer letters to retry.'}`;
+    } catch (error) {
+      uploadedOfferFiles = [];
+      return status(`${published ? 'Images published.' : 'Website publishing failed.'} ${error.message} Use the individual image controls to download them.`, true);
+    }
+  }
+  if (!published) return status('Upload finished, but publishing failed. Click Save offer letters to retry.', true);
+  if (uploadError) return status(`${uploadedPaths.length} ${label}${uploadedPaths.length === 1 ? '' : 's'} published. The remaining upload failed: ${uploadError.message}`, true);
+  status(`${uploadedPaths.length} ${label}${uploadedPaths.length === 1 ? '' : 's'} uploaded and published.${isVideo ? '' : ' Your watermarked images are ready to share.'}`);
+};
+
+const shareUploadedOffers = async () => {
+  if (!uploadedOfferFiles.length) return status('Upload offer-letter images first.', true);
+  const shareData = { title: 'RV Consulting offer letters', files: uploadedOfferFiles };
+  try {
+    if (!navigator.share || !navigator.canShare || !navigator.canShare(shareData)) return status('Your browser cannot share these files together. Choose Download images, then attach them in WhatsApp.', true);
+    await navigator.share(shareData);
+    status('Share menu closed.');
+  } catch (error) {
+    if (error.name === 'AbortError') status('Sharing cancelled. Your uploaded images are still available.');
+    else status('Unable to open the share menu. Download the images and attach them in WhatsApp.', true);
+  }
+};
+const downloadUploadedOffers = () => {
+  if (!uploadedOfferFiles.length) return status('Upload offer-letter images first.', true);
+  uploadedOfferFiles.forEach((file) => downloadBlob(file, file.name));
+  status('Image downloads started. Allow multiple downloads if your browser asks.');
 };
 
 const handleOfferImageAction = async (button) => {
@@ -134,6 +187,16 @@ const handleOfferImageAction = async (button) => {
   const item = content.offerLetters[Number(article.dataset.index)];
   if (!item?.image) return status('Save this offer letter before sharing or downloading it.', true);
   if (item.imageData || article.querySelector('[data-key="offerLetterUpload"]').files.length) return status('Save the replacement image before sharing or downloading it.', true);
+  const uploadedIndex = uploadedOfferPaths.indexOf(item.image);
+  if (uploadedIndex !== -1 && button.dataset.offerAction === 'share') {
+    const shareData = { title: 'RV Consulting offer letter', files: [uploadedOfferFiles[uploadedIndex]] };
+    try {
+      if (!navigator.share || !navigator.canShare || !navigator.canShare(shareData)) return status('File sharing is not available here. Download the image and attach it in WhatsApp.', true);
+      await navigator.share(shareData);
+      status('Share menu closed.');
+    } catch (error) { if (error.name !== 'AbortError') status('Unable to share the image. Download it instead.', true); }
+    return;
+  }
   button.disabled = true;
   try {
     const response = await fetch(`/${offerImageUrl(item.image)}`);
@@ -166,7 +229,9 @@ byId('certificate-date').addEventListener('change', showSelectedCertificateDate)
 setCertificateActionsState(false);
 byId('certificate-name').addEventListener('input', () => { generatedCertificate = null; setCertificateActionsState(false); });
 byId('certificate-date').addEventListener('input', () => { generatedCertificate = null; setCertificateActionsState(false); });
-byId('bulk-offer-letter-upload').addEventListener('change', (event) => { uploadFiles(event.target.files, 'offerLetters').finally(() => { event.target.value = ''; }); });
+byId('bulk-offer-letter-upload').addEventListener('change', (event) => { const input = event.target; input.disabled = true; uploadFiles(input.files, 'offerLetters').finally(() => { input.value = ''; input.disabled = false; }); });
+byId('share-uploaded-offers').addEventListener('click', shareUploadedOffers);
+byId('download-uploaded-offers').addEventListener('click', downloadUploadedOffers);
 byId('bulk-video-testimony-upload').addEventListener('change', (event) => { uploadFiles(event.target.files, 'videoTestimonies').finally(() => { event.target.value = ''; }); });
 document.addEventListener('click', (event) => { const panelLink = event.target.closest('.menu-link'); if (panelLink) return showPanel(panelLink.dataset.panelTarget); const modeButton = event.target.closest('[data-certificate-mode]'); if (modeButton) return setCertificateMode(modeButton.dataset.certificateMode); if (event.target.closest('#refresh-analytics')) return loadAnalytics(); if (event.target.closest('#generate-certificate')) return generateCertificate(); if (event.target.closest('#download-certificate')) return downloadGeneratedCertificate(); if (event.target.closest('#share-certificate-file')) return shareGeneratedCertificate(); if (event.target.closest('#share-certificate-whatsapp')) return shareCertificateOnWhatsApp(); if (event.target.closest('#generate-bulk-certificates')) return generateBulkCertificates(); const saveButton = event.target.closest('[data-save-section]'); if (saveButton) return saveSection(saveButton.dataset.saveSection); const article = event.target.closest('article'); if (event.target.classList.contains('remove') && article) { content[article.dataset.type].splice(article.dataset.index, 1); render(); } });
 byId('add-course').onclick = () => { content.courses.push({ title: 'New course', duration: '', oldPrice: '', price: '', note: '', featured: false, visible: true }); render(); };
