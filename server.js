@@ -120,6 +120,64 @@ const readRawBody = (request, maxBytes) => new Promise((resolve, reject) => {
   request.on('end', () => size > maxBytes ? reject(new Error('File is too large.')) : resolve(Buffer.concat(chunks)));
   request.on('error', reject);
 });
+// Burn the branding into the pixels, so downloaded and shared images retain it.
+const watermarkOfferLetter = async (image) => {
+  let processed;
+  try {
+    const metadata = await sharp(image, { limitInputPixels: 40000000 }).metadata();
+    if (!['jpeg', 'png', 'webp'].includes(metadata.format) || !metadata.width || !metadata.height || (metadata.pages || 1) !== 1) throw new Error('Unsupported image');
+    const rotated = metadata.orientation >= 5 && metadata.orientation <= 8;
+    const width = rotated ? metadata.height : metadata.width;
+    const height = rotated ? metadata.width : metadata.height;
+    const tileWidth = Math.max(1, Math.round(width * 0.72));
+    const tileHeight = Math.max(1, Math.round(tileWidth * 0.37));
+    const fontSize = Math.max(1, Math.round(tileWidth * 0.105));
+    const overlay = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><defs><pattern id="watermark" width="${tileWidth}" height="${tileHeight}" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)"><text x="${tileWidth / 2}" y="${tileHeight / 2}" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="${fontSize}" font-weight="bold" fill="#122d54" fill-opacity="0.34" stroke="#fff" stroke-opacity="0.38" stroke-width="${Math.max(1, fontSize * 0.05)}" paint-order="stroke">RV CONSULTING</text></pattern></defs><rect width="100%" height="100%" fill="url(#watermark)"/></svg>`);
+    processed = await sharp(image, { limitInputPixels: 40000000 }).rotate().flatten({ background: '#fff' }).composite([{ input: overlay }]).jpeg({ quality: 90 }).toBuffer();
+  } catch {
+    throw new Error('Unable to process image. Upload a valid, single-page PNG, JPG, or WebP image under 40 megapixels.');
+  }
+  return processed;
+};
+const storeWatermarkedOfferLetter = async (image) => {
+  const processed = await watermarkOfferLetter(image);
+  const filename = `wm-${crypto.createHash('sha256').update(processed).digest('hex')}.jpg`;
+  fs.mkdirSync(offerLetterDirectory, { recursive: true });
+  const target = path.join(offerLetterDirectory, filename);
+  if (!fs.existsSync(target)) fs.writeFileSync(target, processed);
+  return `assets/offer-letter-uploads/${filename}`;
+};
+// Cache a bounded number of legacy derivatives without altering their source files.
+const legacyOfferCache = new Map();
+let legacyOfferCacheBytes = 0;
+const maxLegacyOfferCacheBytes = 32 * 1024 * 1024;
+const serveLegacyOfferLetter = async (request, response, file) => {
+  try {
+    const stats = await fs.promises.stat(file);
+    if (!stats.isFile()) return response.writeHead(404).end('Not found');
+    const key = `${file}:${stats.size}:${stats.mtimeMs}`;
+    let result = legacyOfferCache.get(key);
+    if (result) { legacyOfferCache.delete(key); legacyOfferCache.set(key, result); }
+    else {
+      result = await watermarkOfferLetter(await fs.promises.readFile(file));
+      // Another request may have filled this entry while the image was processing.
+      const concurrentResult = legacyOfferCache.get(key);
+      if (concurrentResult) result = concurrentResult;
+      else if (result.length <= maxLegacyOfferCacheBytes) {
+        while (legacyOfferCache.size && (legacyOfferCache.size >= 32 || legacyOfferCacheBytes + result.length > maxLegacyOfferCacheBytes)) {
+          const oldest = legacyOfferCache.keys().next().value;
+          legacyOfferCacheBytes -= legacyOfferCache.get(oldest).length;
+          legacyOfferCache.delete(oldest);
+        }
+        legacyOfferCache.set(key, result); legacyOfferCacheBytes += result.length;
+      }
+    }
+    response.writeHead(200, { 'Content-Type': 'image/jpeg', 'Content-Length': result.length, 'Cache-Control': 'no-cache' });
+    response.end(request.method === 'HEAD' ? undefined : result);
+  } catch (error) {
+    response.writeHead(error.code === 'ENOENT' ? 404 : 500).end('Unable to display offer letter');
+  }
+};
 const uploadMedia = async (request, response, kind) => {
   const isVideo = kind === 'video';
   const maxBytes = isVideo ? 100 * 1024 * 1024 : 5 * 1024 * 1024;
@@ -131,6 +189,7 @@ const uploadMedia = async (request, response, kind) => {
   try {
     const file = await readRawBody(request, maxBytes);
     if (!file.length) return sendJson(response, 400, { error: 'Choose a file to upload.' });
+    if (!isVideo) return sendJson(response, 201, { path: await storeWatermarkedOfferLetter(file) });
     const safeExtension = isVideo ? '.mp4' : ({ '.jpg': '.jpg', '.jpeg': '.jpg', '.png': '.png', '.webp': '.webp' }[extension] || (contentType === 'image/png' ? '.png' : contentType === 'image/webp' ? '.webp' : '.jpg'));
     const directory = isVideo ? videoTestimonyDirectory : offerLetterDirectory;
     const publicDirectory = isVideo ? 'assets/video-testimony-uploads' : 'assets/offer-letter-uploads';
@@ -154,18 +213,15 @@ const saveProofImage = (testimonial) => {
   const { proofImageData, ...cleanTestimonial } = testimonial;
   return { ...cleanTestimonial, proofImage: `assets/testimonial-proofs/${filename}` };
 };
-const saveOfferLetterImage = (offerLetter) => {
+const saveOfferLetterImage = async (offerLetter) => {
   if (!offerLetter.imageData?.startsWith('data:image/')) return offerLetter;
   const match = offerLetter.imageData.match(/^data:image\/(png|jpeg|webp);base64,(.+)$/);
   if (!match) throw new Error('Offer letter must be a PNG, JPG, or WebP image.');
   const image = Buffer.from(match[2], 'base64');
   if (!image.length || image.length > 5 * 1024 * 1024) throw new Error('Offer letter image must be smaller than 5 MB.');
-  const extension = match[1] === 'jpeg' ? 'jpg' : match[1];
-  fs.mkdirSync(offerLetterDirectory, { recursive: true });
-  const filename = `${crypto.randomUUID()}.${extension}`;
-  fs.writeFileSync(path.join(offerLetterDirectory, filename), image);
+  const imagePath = await storeWatermarkedOfferLetter(image);
   const { imageData, ...cleanOfferLetter } = offerLetter;
-  return { ...cleanOfferLetter, image: `assets/offer-letter-uploads/${filename}` };
+  return { ...cleanOfferLetter, image: imagePath };
 };
 
 http.createServer(async (request, response) => {
@@ -221,7 +277,7 @@ http.createServer(async (request, response) => {
       if (!Array.isArray(content.faqs)) content.faqs = [];
       if (!content.demoClass || typeof content.demoClass !== 'object' || Array.isArray(content.demoClass)) content.demoClass = {};
       content.testimonials = content.testimonials.map(saveProofImage);
-      content.offerLetters = content.offerLetters.map(saveOfferLetterImage);
+      content.offerLetters = await Promise.all(content.offerLetters.map(saveOfferLetterImage));
       writeContent(content);
       return sendJson(response, 200, content);
     } catch (error) { return sendJson(response, 400, { error: error.message }); }
@@ -231,6 +287,10 @@ http.createServer(async (request, response) => {
   if (pathname === '/server.js' || pathname.startsWith('/data/') || pathname.startsWith('/.github-cli')) return response.writeHead(404).end('Not found');
   const file = path.resolve(root, `.${decodeURIComponent(pathname)}`);
   if (!file.startsWith(`${root}${path.sep}`)) return response.writeHead(403).end('Forbidden');
+  const offerParent = path.dirname(file);
+  const isOfferImage = (offerParent === path.join(root, 'assets', 'offer-letters') || offerParent === offerLetterDirectory) && /\.(?:jpe?g|png|webp)$/i.test(file);
+  const alreadyWatermarked = offerParent === offerLetterDirectory && /^wm-[a-f0-9]{64}\.jpg$/.test(path.basename(file));
+  if (isOfferImage && !alreadyWatermarked) return serveLegacyOfferLetter(request, response, file);
   if (path.extname(file).toLowerCase() === '.mp4') {
     return fs.stat(file, (error, stats) => {
       if (error || !stats.isFile()) return response.writeHead(error?.code === 'ENOENT' ? 404 : 500).end('Not found');

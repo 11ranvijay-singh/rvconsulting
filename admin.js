@@ -12,6 +12,7 @@ const setCertificateActionsState = (enabled) => {
   actions.querySelectorAll('button').forEach((button) => { button.disabled = !enabled; });
 };
 const escape = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[character]);
+const offerImageUrl = (source) => `${source}${source.includes('?') ? '&' : '?'}rv-watermark=1`;
 const field = (label, key, value, wide = false) => `<label class="${wide ? 'wide' : ''}">${label}<input data-key="${key}" value="${escape(value)}"></label>`;
 const textareaField = (label, key, value, wide = true) => `<label class="${wide ? 'wide' : ''}">${label}<textarea data-key="${key}">${escape(value)}</textarea></label>`;
 const status = (message, isError = false) => { const target = byId('status'); target.textContent = message; target.classList.toggle('error', isError); target.classList.toggle('status-visible', Boolean(message)); };
@@ -32,13 +33,13 @@ const render = () => {
   byId('study-materials').innerHTML = content.studyMaterials.map((item, index) => `<article data-index="${index}" data-type="studyMaterials"><div class="grid">${field('Study material title', 'title', item.title, true)}${field('Institute / brand', 'institution', item.institution)}${field('Edition', 'edition', item.edition)}${field('Qualification / subtitle', 'subtitle', item.subtitle, true)}${textareaField('Description', 'description', item.description)}${field('Original price', 'oldPrice', item.oldPrice)}${field('Offer price', 'price', item.price)}${field('Price note', 'note', item.note)}${textareaField('WhatsApp request message', 'whatsappMessage', item.whatsappMessage)}<label class="toggle-label">Show on website<input data-key="visible" type="checkbox" ${item.visible !== false ? 'checked' : ''}></label></div><button class="remove" type="button">Remove study material</button></article>`).join('');
   const demo = content.demoClass || {};
   byId('demo-class').innerHTML = `<article data-type="demoClass"><div class="grid">${field('Demo-class title', 'title', demo.title, true)}${textareaField('Description', 'description', demo.description)}${textareaField('Contact message', 'contactMessage', demo.contactMessage)}${field('WhatsApp or meeting link', 'meetingLink', demo.meetingLink, true)}${field('Button label', 'buttonLabel', demo.buttonLabel)}<label class="toggle-label">Show on website<input data-key="visible" type="checkbox" ${demo.visible !== false ? 'checked' : ''}></label></div></article>`;
-  byId('offer-letters').innerHTML = content.offerLetters.map((item, index) => `<article data-index="${index}" data-type="offerLetters"><div class="grid"><label class="toggle-label">Show on website<input data-key="visible" type="checkbox" ${item.visible !== false ? 'checked' : ''}></label><label class="wide">Offer-letter image (PNG, JPG or WebP, max 5 MB)<input data-key="offerLetterUpload" type="file" accept="image/png,image/jpeg,image/webp">${item.image ? `<a class="proof-link" href="/${escape(item.image)}" target="_blank" rel="noopener">View uploaded offer letter</a>` : ''}</label></div><button class="remove" type="button">Remove offer letter</button></article>`).join('') || '<div class="empty-state">No offer letters yet. Use “Upload offer-letter image(s)” to add one or many at once.</div>';
+  byId('offer-letters').innerHTML = content.offerLetters.map((item, index) => `<article data-index="${index}" data-type="offerLetters"><div class="grid"><label class="toggle-label">Show on website<input data-key="visible" type="checkbox" ${item.visible !== false ? 'checked' : ''}></label><label class="wide">Offer-letter image (PNG, JPG or WebP, max 5 MB)<input data-key="offerLetterUpload" type="file" accept="image/png,image/jpeg,image/webp">${item.image ? `<a class="proof-link" href="/${escape(offerImageUrl(item.image))}" target="_blank" rel="noopener">View saved offer letter</a>` : ''}</label></div>${item.image ? '<div class="offer-image-actions"><button class="secondary-action" type="button" data-offer-action="download">Download saved image</button><button class="secondary-action" type="button" data-offer-action="share">Share saved image</button></div>' : ''}<button class="remove" type="button">Remove offer letter</button></article>`).join('') || '<div class="empty-state">No offer letters yet. Use “Upload offer-letter image(s)” to add one or many at once.</div>';
   byId('video-testimonies').innerHTML = content.videoTestimonies.map((item, index) => `<article data-index="${index}" data-type="videoTestimonies"><div class="grid"><label class="toggle-label">Show on website<input data-key="visible" type="checkbox" ${item.visible !== false ? 'checked' : ''}></label><label class="wide">Video file${item.video ? `<a class="proof-link" href="/${escape(item.video)}" target="_blank" rel="noopener">Preview uploaded video</a>` : ''}</label></div><button class="remove" type="button">Remove video testimony</button></article>`).join('') || '<div class="empty-state">No video testimonies yet. Use “Upload video(s)” to add one or many MP4 files.</div>';
 };
 
 const showPanel = (name) => { document.querySelectorAll('.admin-panel').forEach((panel) => { panel.hidden = panel.dataset.panel !== name; }); document.querySelectorAll('.menu-link').forEach((link) => link.classList.toggle('active', link.dataset.panelTarget === name)); if (name === 'analytics') loadAnalytics(); status(''); };
 const ensureArrays = () => { content.courses ||= []; content.testimonials ||= []; content.faqs ||= []; content.offerLetters ||= []; content.videoTestimonies ||= []; content.studyMaterials ||= []; content.demoClass ||= {}; };
-const saveSection = async (name) => { status(`Saving ${name}...`); try { const response = await fetch('/api/content', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(content) }); if (!response.ok) { const result = await response.json().catch(() => ({})); throw new Error(result.error || 'Unable to save changes.'); } content = await response.json(); ensureArrays(); render(); status(`${name.charAt(0).toUpperCase() + name.slice(1)} saved. Your website is updated.`); } catch (error) { status(error.message || 'Unable to save changes. Please check your connection and try again.', true); } };
+const saveSection = async (name) => { status(`Saving ${name}...`); try { const response = await fetch('/api/content', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(content) }); if (!response.ok) { const result = await response.json().catch(() => ({})); throw new Error(result.error || 'Unable to save changes.'); } content = await response.json(); ensureArrays(); render(); status(`${name.charAt(0).toUpperCase() + name.slice(1)} saved. Your website is updated.`); return true; } catch (error) { status(error.message || 'Unable to save changes. Please check your connection and try again.', true); return false; } };
 const generateCertificate = async () => {
   const name = byId('certificate-name').value.trim();
   const date = byId('certificate-date').value;
@@ -124,13 +125,42 @@ const uploadFiles = async (files, type) => {
       const pathKey = isVideo ? 'video' : 'image';
       if (!content[type].some((item) => item[pathKey] === result.path)) content[type].unshift({ [pathKey]: result.path, visible: true });
     }
-    await saveSection(type);
-    status(`${selected.length} ${label}${selected.length === 1 ? '' : 's'} uploaded and published.`);
+    if (await saveSection(type)) status(`${selected.length} ${label}${selected.length === 1 ? '' : 's'} uploaded and published.`);
   } catch (error) { status(error.message || 'Upload failed. Please try again.', true); }
+};
+
+const handleOfferImageAction = async (button) => {
+  const article = button.closest('article');
+  const item = content.offerLetters[Number(article.dataset.index)];
+  if (!item?.image) return status('Save this offer letter before sharing or downloading it.', true);
+  if (item.imageData || article.querySelector('[data-key="offerLetterUpload"]').files.length) return status('Save the replacement image before sharing or downloading it.', true);
+  button.disabled = true;
+  try {
+    const response = await fetch(`/${offerImageUrl(item.image)}`);
+    if (!response.ok) throw new Error('Unable to retrieve the saved image.');
+    const blob = await response.blob();
+    if (!blob.type.startsWith('image/')) throw new Error('The saved file is not an image.');
+    const extension = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' })[blob.type] || 'jpg';
+    const filename = `RV_Consulting_Offer_Letter.${extension}`;
+    if (button.dataset.offerAction === 'download') {
+      downloadBlob(blob, filename);
+      status('Image download started.');
+      return;
+    }
+    const file = new File([blob], filename, { type: blob.type });
+    if (!navigator.share || !navigator.canShare || !navigator.canShare({ files: [file] })) {
+      return status('File sharing is not available here. Download the image and attach it in WhatsApp.', true);
+    }
+    await navigator.share({ title: 'RV Consulting offer letter', files: [file] });
+    status('Share menu opened.');
+  } catch (error) {
+    if (error.name !== 'AbortError') status(error.message || 'Unable to share the image. Download it instead.', true);
+  } finally { button.disabled = false; }
 };
 
 document.addEventListener('input', (event) => { const article = event.target.closest('article'); if (!article || !event.target.dataset.key || event.target.type === 'file') return; const value = event.target.type === 'checkbox' ? event.target.checked : event.target.value; if (article.dataset.type === 'demoClass') content.demoClass[event.target.dataset.key] = value; else content[article.dataset.type][article.dataset.index][event.target.dataset.key] = value; });
 document.addEventListener('change', (event) => { const article = event.target.closest('article'); const file = event.target.files?.[0]; const key = event.target.dataset.key; if (!article || !file || !['proofUpload', 'offerLetterUpload'].includes(key)) return; const allowedType = ['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || /\.(png|jpe?g|webp)$/i.test(file.name); if (!allowedType) { status('Unsupported image type. Please upload only PNG, JPG, or WebP images.', true); event.target.value = ''; return; } if (file.size > 5 * 1024 * 1024) { status('Image is too large. The maximum allowed size is 5 MB.', true); event.target.value = ''; return; } const reader = new FileReader(); reader.onload = () => { const item = content[article.dataset.type][article.dataset.index]; if (key === 'proofUpload') item.proofImageData = reader.result; else item.imageData = reader.result; status('Image ready. Click the save button for this section.'); }; reader.readAsDataURL(file); });
+document.addEventListener('click', (event) => { const button = event.target.closest('[data-offer-action]'); if (button) handleOfferImageAction(button); });
 byId('analytics-period').addEventListener('change', renderAnalytics);
 byId('certificate-date').addEventListener('change', showSelectedCertificateDate);
 setCertificateActionsState(false);
